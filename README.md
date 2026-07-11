@@ -1,68 +1,73 @@
 # 🚀 AI Content Generator
 
-An AI-powered content generation application built with **Python** and **Google Gemini Generative AI**. The application generates high-quality, context-aware content from user prompts, enabling faster and more efficient content creation for various use cases.
+An AI-powered content generation application built with **Python**, **Google Gemini AI**, and the **X (Twitter) API**. The project analyzes high-performing tweets, performs sentiment analysis, and generates engaging AI-powered content based on user prompts.
 
 ---
 
 ## 📖 Overview
 
-AI Content Generator demonstrates the integration of **Generative AI** into a practical application. By leveraging Google's Gemini API, the project produces intelligent and engaging content based on user input, making it suitable for content creators, marketers, students, and developers.
+AI Content Generator combines **Generative AI** with **social media analytics** to assist users in creating engaging content. The application retrieves tweets using the X (Twitter) API, analyzes engagement and sentiment using Google Gemini, and generates optimized content tailored to user prompts.
 
 ---
 
 ## ✨ Features
 
-- 🤖 AI-powered content generation
-- ✍️ Prompt-based text creation
-- 🧠 Google Gemini API integration
-- ⚡ Fast and context-aware responses
-- 📝 Tweet generation
-- 📊 Sentiment analysis
-- 🔄 Modular and reusable Python code
+- 🤖 AI-powered content generation using Google Gemini
+- 🐦 Tweet extraction using the X (Twitter) API
+- 📊 Sentiment analysis of tweets
+- 📈 Engagement-based tweet ranking
+- ✍️ AI-generated tweet creation
+- ⚡ Flask REST API for content generation
+- 🧩 Modular Python architecture
 
 ---
 
-## 🛠️ Technology Stack
+## 🛠️ Tech Stack
 
-| Category | Technologies |
-|----------|--------------|
-| Programming Language | Python |
+| Category | Technology |
+|----------|------------|
+| Language | Python |
 | AI Model | Google Gemini API |
-| AI Domain | Generative AI |
+| Social Media API | X (Twitter) API |
+| Backend | Flask |
+| Libraries | Tweepy, Pandas, Flask-CORS |
 | Version Control | Git |
-| Repository Hosting | GitHub |
+| Repository | GitHub |
 
 ---
 
-## 📁 Project Structure
+## 📂 Project Structure
 
 ```text
 AI-CONTENT-GENERATOR/
 │
-├── api.py
-├── create_tweet.py
-├── get-tweets.py
-├── run_prompt.py
-├── sentiment-analysis.py
-├── ui/
+├── api.py                     # Flask REST API
+├── create_tweet.py            # AI Tweet Generation
+├── get-tweets.py              # Fetch tweets using X API
+├── sentiment-analysis.py      # Analyze tweet sentiment
+├── run_prompt.py              # Gemini AI integration
+├── extracted_tweets.json      # Extracted tweets
+├── analyzed_tweets.json       # Sentiment analysis output
+├── app_response.json          # Generated responses
 ├── .gitignore
+├── LICENCE
 └── README.md
 ```
 
 ---
 
-## ⚙️ Getting Started
+# ⚙️ Setup Instructions
 
-### 1. Create a Virtual Environment
+## 1. Create a Virtual Environment
 
-**Windows**
+### Windows
 
 ```bash
 python -m venv venv
 venv\Scripts\activate
 ```
 
-**Linux / macOS**
+### Linux / macOS
 
 ```bash
 python3 -m venv venv
@@ -71,74 +76,169 @@ source venv/bin/activate
 
 ---
 
-### 2. Install Dependencies
+## 2. Install Required Packages
+
+```bash
+pip install flask
+pip install flask-cors
+pip install pandas
+pip install tweepy
+pip install google-genai
+```
+
+or
 
 ```bash
 pip install -r requirements.txt
 ```
 
-> If `requirements.txt` is not available, install the required Python packages individually.
-
 ---
 
-### 3. Configure the API Key
+## 3. Configure Environment Variables
 
-Create a `.env` file in the project root and add your Gemini API key:
+Create a `.env` file in the project root.
 
 ```env
-GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+API_KEY=your_gemini_api_key
+API_SECRET=your_api_secret
+ACCESS_TOKEN=your_access_token
+ACCESS_TOKEN_SECRET=your_access_token_secret
+BEARER_TOKEN=your_bearer_token
 ```
 
-> **Note:** Never upload API keys or secrets to GitHub.
+> **Important:** Never upload your `.env` file or API keys to GitHub.
 
 ---
 
-### 4. Run the Application
+# ▶️ Running the Project
 
-Run the main prompt generation module:
-
-```bash
-python run_prompt.py
-```
-
-You can also execute other modules depending on your use case:
+### Fetch Tweets
 
 ```bash
-python api.py
+python get-tweets.py
 ```
 
-```bash
-python create_tweet.py
-```
+Downloads tweets from X (Twitter) using the configured API credentials.
+
+---
+
+### Analyze Tweet Sentiment
 
 ```bash
 python sentiment-analysis.py
 ```
 
+Uses Google Gemini AI to analyze tweet sentiment and engagement.
+
 ---
 
-## 💡 Applications
+### Generate AI Content
+
+```bash
+python create_tweet.py
+```
+
+Generates AI-powered tweet content based on analyzed tweets.
+
+---
+
+### Run Flask API
+
+```bash
+python api.py
+```
+
+The application starts a Flask server.
+
+Open your browser:
+
+```
+http://127.0.0.1:5000
+```
+
+Generate AI content using:
+
+```
+http://127.0.0.1:5000/generate?prompt=Your Prompt Here
+```
+
+---
+
+# 📊 Workflow
+
+```text
+User Prompt
+      │
+      ▼
+Flask API
+      │
+      ▼
+Google Gemini AI
+      │
+      ▼
+Content Generation
+      │
+      ▼
+Generated Response
+```
+
+For tweet analysis:
+
+```text
+Twitter API
+      │
+      ▼
+Fetch Tweets
+      │
+      ▼
+Sentiment Analysis
+      │
+      ▼
+Top Performing Tweets
+      │
+      ▼
+Gemini AI
+      │
+      ▼
+AI Generated Content
+```
+
+---
+
+## 📸 Screenshots
+
+Add screenshots of your application here.
+
+Example:
+
+- Home Page
+- API Response
+- Generated Content
+- Sentiment Analysis Output
+
+---
+
+## 🎯 Use Cases
 
 - AI Content Writing
-- Blog Content Generation
-- Social Media Post Generation
 - Tweet Generation
-- AI Writing Assistant
+- Social Media Content Creation
 - Prompt Engineering
+- AI-assisted Marketing
 - Sentiment Analysis
+- Content Optimization
 
 ---
 
 ## 🚀 Future Enhancements
 
-- Interactive Web Interface
-- Multiple AI Model Support
-- Content History
+- Streamlit Web Interface
 - User Authentication
+- Multiple AI Model Support
 - Export Generated Content
+- Analytics Dashboard
+- Multi-language Content Generation
 - Cloud Deployment
-- Multi-language Support
-- Improved Prompt Engineering
 
 ---
 
@@ -163,7 +263,5 @@ This project is licensed under the MIT License.
 ## 👨‍💻 Author
 
 **Yasaswi Sri**
-
-B.Tech – Computer Science & Engineering (AI & ML)
 
 GitHub: **https://github.com/yasaswisri**
